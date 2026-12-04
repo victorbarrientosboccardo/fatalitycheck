@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#e8eef4">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23e8eef4%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke-width%3D%2211%22%20stroke-linecap%3D%22butt%22%3E%3Cpath%20d%3D%22M17%2017%2047%2047%22%20stroke%3D%22%230d1b2a%22%2F%3E%3Cpath%20d%3D%22M47%2017%2017%2047%22%20stroke%3D%22%232563eb%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23e8eef4%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke-width%3D%2211%22%20stroke-linecap%3D%22butt%22%3E%3Cpath%20d%3D%22M17%2017%2047%2047%22%20stroke%3D%22%230d1b2a%22%2F%3E%3Cpath%20d%3D%22M47%2017%2017%2047%22%20stroke%3D%22%232563eb%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
-<title>FatalityCheck — Asesor de Seguridad Minera · v2.04 S538</title>
+<title>FatalityCheck — Asesor de Seguridad Minera · v2.05 S572</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Poppins:wght@600&display=swap" rel="stylesheet">
 <style>
   :root{
@@ -680,7 +680,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     </a>
   </div>
   <div class="drawer-foot">
-    FatalityCheck v2.04 · S572<br>
+    FatalityCheck v2.05 · S572<br>
     Ecosistema INVICTUM · Corpus MSHA 1995–2026
   </div>
 </nav>
@@ -694,7 +694,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
     </svg>
     Info
   </button>
-  <span class="ver-badge">v<span id="appVerEye">2.04</span> · S572</span>
+  <span class="ver-badge">v<span id="appVerEye">2.05</span> · S572</span>
   <div class="marca">
     <svg viewBox="0 0 64 64" fill="none" stroke-width="13" role="img" aria-label="FatalityCheck">
       <rect width="64" height="64" rx="14" fill="#e8eef4"/>
@@ -992,7 +992,7 @@ for(const k in CATS){
 }
 
 /* ===== Versión de la aplicación (se incrementa en cada nueva versión) ===== */
-const APP_VERSION = "2.04"; const APP_SESSION = "S572";
+const APP_VERSION = "2.05"; const APP_SESSION = "S572";
 const OFFLINE = true;   // build para Google Play: sin llamadas a la API (100% offline)
 
 (function(){["appVer","appVerEye"].forEach(id=>{const _v=document.getElementById(id); if(_v)_v.textContent=APP_VERSION;});})();
@@ -2451,7 +2451,7 @@ document.addEventListener("keydown",e=>{ if(e.key==="Escape") cerrarMenu(); });
 <script>
 if('serviceWorker' in navigator){
   window.addEventListener('load',()=>{
-    navigator.serviceWorker.register('sw.js').then(r=>console.log('FC SW v2.04 registrado')).catch(e=>console.log('SW no disponible:',e));
+    navigator.serviceWorker.register('sw.js').then(r=>console.log('FC SW v2.05 registrado')).catch(e=>console.log('SW no disponible:',e));
   });
 }
 </script>
