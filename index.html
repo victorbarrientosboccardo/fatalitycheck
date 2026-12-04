@@ -711,7 +711,7 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
   <div class="panel">
     <div class="acciones" id="acciones" style="margin-bottom:12px;">
       <button class="secundario" id="btnEmail" onclick="enviarEmail()" disabled><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#e0762e" stroke-width="2" style="vertical-align:-2px;margin-right:6px"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 7l10 6 10-6"/></svg>Enviar por email</button>
-      <button class="secundario" id="btnWhatsapp" onclick="enviarWhatsApp()" disabled><svg viewBox="0 0 24 24" width="15" height="15" style="vertical-align:-2px" fill="#25D366"><path d="M12 2A10 10 0 0 0 3.5 17.2L2 22l4.9-1.5A10 10 0 1 0 12 2zm0 2a8 8 0 1 1-4.2 14.8l-.3-.2-2.9.9.9-2.8-.2-.3A8 8 0 0 1 12 4z"/></svg> Enviar por WhatsApp</button>
+      <button class="secundario" id="btnWhatsapp" onclick="compartir('email')" disabled><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#e0762e" stroke-width="2" style="vertical-align:-2px;margin-right:6px"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 7l10 6 10-6"/></svg> Enviar por email</button>
     </div>
     <label for="tarea">Tarea a realizar</label>
     <div class="fila">
@@ -731,9 +731,116 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var r,n,i,a,
   </div>
   <div class="piloto" id="piloto"></div>
 </main>
-<footer>
-  FatalityCheck v<span id="appVer">1.94</span> · S572 © · Fuente: informes finales de investigación de accidentes fatales en minería (superficie y subterránea), MSHA (U.S. Dept. of Labor). Cubre el 100% de la base analizada: 1.656 fatalidades, 1995–2026, con balance anual verificado exacto contra las cifras oficiales de MSHA en los 30 años consolidados. Esta herramienta es de apoyo preventivo y no reemplaza el procedimiento de trabajo seguro, el ART ni el reglamento interno de tu faena.
+<!-- Pie estándar Invictum · FatalityCheck · reemplaza el pie y la banda previa actuales -->
+<!-- Fuentes: Cormorant Garamond 600 y DM Sans 400/500/700 (Google Fonts). Los enlaces de navegación "#" deben apuntar a las secciones reales. -->
+<style>
+/* Pie estándar Invictum v1 · sin versión visible · sin WhatsApp */
+.iv-foot{--navy:#0d1b2a;--fg:#e9edf2;--mut:#9aa7b5;--line:#24384d;font-family:'DM Sans',system-ui,sans-serif;line-height:1.55}
+.iv-foot .cta{background:var(--s-bg);color:#14202e;padding:2.4rem 1.5rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem 2rem}
+.iv-foot .cta h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:clamp(1.5rem,3.2vw,2.1rem);line-height:1.1;margin:0;max-width:22ch}
+.iv-foot .cta p{margin:.4rem 0 0;font-size:.9rem;color:#46515c}
+.iv-foot .btn{background:var(--s-btn);color:var(--s-on);padding:.8rem 1.3rem;border-radius:3px;font-weight:700;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+.iv-foot footer.ft{background:var(--navy);color:var(--fg);border-top:3px solid var(--s-acc);font-size:.84rem}
+.iv-foot .ft-in{padding:2.2rem 1.5rem 1.4rem;max-width:1200px;margin:0 auto}
+.iv-foot .ft-grid{display:grid;grid-template-columns:1.4fr 1fr 1.1fr 1.2fr;gap:2rem}
+.iv-foot .ft-grid>*{min-width:0}
+.iv-foot .logo{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.5rem;font-weight:600;display:flex;align-items:center;gap:.55rem;margin:0 0 .6rem}
+.iv-foot .logo svg{width:1.5rem;height:1.5rem;flex:none}
+.iv-foot .tag{color:var(--mut);max-width:30ch;margin:0}
+.iv-foot h3{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin:0 0 .8rem;font-weight:700}
+.iv-foot ul{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
+.iv-foot a{color:var(--fg);text-decoration:none}
+.iv-foot a:hover,.iv-foot a:focus-visible{text-decoration:underline;text-decoration-color:var(--s-acc);text-underline-offset:4px}
+.iv-foot .here{color:var(--mut)}.iv-foot .here b{font-weight:500;color:var(--fg)}
+.iv-foot .here small{display:inline-block;margin-left:.4rem;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--s-acc);border:1px solid var(--s-acc);padding:0 .3rem;border-radius:2px}
+.iv-foot .disc{border-top:1px solid var(--line);margin:1.8rem 0 0;padding-top:1rem;color:var(--mut);font-size:.76rem;max-width:90ch}
+.iv-foot .legal{border-top:1px solid var(--line);margin-top:1rem;padding-top:1rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem 1.5rem;font-size:.76rem;color:var(--mut)}
+.iv-foot .legal nav{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem}.iv-foot .legal a{color:var(--mut)}
+@media(max-width:860px){.iv-foot .ft-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.iv-foot .ft-grid{grid-template-columns:1fr}.iv-foot .cta{padding:1.8rem 1rem}.iv-foot .ft-in{padding-inline:1rem}}
+</style>
+<div class="iv-foot" style="--s-bg:#e8eef4;--s-acc:#6f9bff;--s-btn:#1a4292;--s-on:#ffffff">
+<div class="cta">
+<div>
+<h2>Pruebe FatalityCheck en su faena</h2>
+<p>Prueba piloto abierta.</p>
+</div>
+<a class="btn" href="mailto:contacto@invictum.cl?subject=Consulta%20desde%20fatalitycheck.com">Solicitar acceso</a>
+</div>
+<footer class="ft">
+<div class="ft-in">
+<div class="ft-grid">
+<div>
+<p class="logo">
+<svg viewBox="0 0 24 24" aria-hidden="true">
+<path d="M4 4 20 20M20 4 4 20" stroke="#6f9bff" stroke-width="4" stroke-linecap="round"/>
+</svg>FatalityCheck</p>
+<p class="tag">Tips preventivos a partir de accidentes fatales reales.</p>
+</div>
+<div>
+<h3>Este sitio</h3>
+<ul>
+<li>
+<a href="#">Obtener tips</a>
+</li>
+<li>
+<a href="#">Mis checklists</a>
+</li>
+<li>
+<a href="#">Fuente de datos</a>
+</li>
+</ul>
+</div>
+<div>
+<h3>Ecosistema Invictum</h3>
+<ul>
+<li>
+<a href="https://www.invictum.cl" target="_blank" rel="noopener">Invictum SPA</a>
+</li>
+<li>
+<a href="https://www.invictumtraining.com" target="_blank" rel="noopener">Invictum Training</a>
+</li>
+<li>
+<a href="https://mantework.com" target="_blank" rel="noopener">ManteWork</a>
+</li>
+<li>
+<a href="https://binocular3d.com" target="_blank" rel="noopener">Binocular3D</a>
+</li>
+<li class="here">
+<b>FatalityCheck</b>
+<small>Estás aquí</small>
+</li>
+<li>
+<a href="https://www.ptscheck.com" target="_blank" rel="noopener">PTSCheck</a>
+</li>
+</ul>
+</div>
+<div>
+<h3>Contacto</h3>
+<ul>
+<li>
+<a href="mailto:contacto@invictum.cl">contacto@invictum.cl</a>
+</li>
+<li>
+<a href="tel:+56965945170">+56 9 6594 5170</a>
+</li>
+<li class="here">Copiapó, Chile</li>
+</ul>
+</div>
+</div>
+<p class="disc">Herramienta de apoyo preventivo. No reemplaza el procedimiento de trabajo seguro, el ART ni el reglamento interno de su faena. Fuente: informes de investigación de accidentes fatales en minería, MSHA (EE.UU.).</p>
+<div class="legal">
+<span>© 2026 Invictum SPA. Todos los derechos reservados.</span>
+<nav>
+<a href="https://www.invictum.cl/privacidad.html">Privacidad y cookies</a>
+<a href="https://www.invictum.cl/terminos.html">Términos de uso</a>
+<a href="#" onclick="var b=document.getElementById('cookieBanner');if(b){b.classList.add('show')}return false;">Configurar cookies</a>
+</nav>
+</div>
+</div>
 </footer>
+</div>
+
 
 <script>
 /* ====== BASE DE CONOCIMIENTO: casos fatales MSHA 1995–2026 ====== */
@@ -1272,7 +1379,7 @@ function onTips(){
   try{ document.getElementById('acciones').classList.add('visible'); }catch(e){}
   var _be=document.getElementById("btnEmail"); if(_be) _be.disabled=false;
   var _bw=document.getElementById("btnWhatsapp"); if(_bw) _bw.disabled=false;
-  var _es=document.getElementById("estado"); if(_es) _es.textContent="Checklist generado y abierto. También puedes enviarlo por email o WhatsApp arriba.";
+  var _es=document.getElementById("estado"); if(_es) _es.textContent="Checklist generado y abierto. También puedes enviarlo por email arriba.";
   descargarPDF(document.getElementById("btn"));
   try{ _histAdd(); }catch(e){}
 } // {tarea, cats, casos, ia}
@@ -1725,15 +1832,11 @@ async function compartir(canal){
   // Escritorio: no se puede adjuntar por link -> guardar el PDF (sin abrirlo) y abrir el canal con texto
   try{ doc.save(nombre); }catch(e){}
   const nota = "\n\n(Adjunta el PDF que se acaba de guardar en tu carpeta de descargas.)";
-  if(canal==="whatsapp"){
-    try{ window.open("https://wa.me/?text="+encodeURIComponent(asunto+"\n\n"+cuerpo+nota), "_blank"); }catch(e){}
-  } else {
-    try{ window.location.href = "mailto:?subject="+encodeURIComponent(asunto)+"&body="+encodeURIComponent(cuerpo+nota); }catch(e){}
-  }
-  var _es=document.getElementById("estado"); if(_es) _es.textContent="En computador no se puede adjuntar solo: guarde el PDF para que lo adjuntes al "+(canal==="whatsapp"?"mensaje de WhatsApp.":"correo.");
+  try{ window.location.href = "mailto:?subject="+encodeURIComponent(asunto)+"&body="+encodeURIComponent(cuerpo+nota); }catch(e){}
+  var _es=document.getElementById("estado"); if(_es) _es.textContent="En computador no se puede adjuntar solo: guarde el PDF para que lo adjuntes al correo.";
 }
 function enviarEmail(){ compartir("email"); }
-function enviarWhatsApp(){ compartir("whatsapp"); }
+function enviarWhatsApp(){ compartir("email"); }
 
 /* ====== Biblioteca de lineamientos ====== */
 const LINEAMIENTOS = [{"n":1,"cat":"Aislamiento de energías (LOTO)","t":"Detener, bloquear con candado personal, etiquetar y VERIFICAR cero energía antes de toda intervención; la verificación (probar arranque o medir) es obligatoria, no opcional.","casos":"MAI-2010-16, MAI-2010-18, MAI-2010-20, MAI-2010-22, MAI-2010-24, MAI-2011-03, MAI-2011-09, MAI-2011-13 (+8)"},{"n":2,"cat":"Aislamiento de energías (LOTO)","t":"Un equipo 'detenido' o 'atascado' no es un equipo seguro: correas, chancadores y sistemas hidráulicos pueden reactivarse o liberar energía almacenada al destrabarse.","casos":"MAI-2010-16, MAI-2010-18, MAI-2010-20, MAI-2010-22, MAI-2010-24, MAI-2011-03, MAI-2011-07, MAI-2011-09 (+12)"},{"n":3,"cat":"Aislamiento de energías (LOTO)","t":"El candado es individual: la vida de cada interviniente no puede depender de la memoria o coordinación de un tercero que pueda energizar el circuito.","casos":"MAI-2010-16, MAI-2010-18, MAI-2010-20, MAI-2010-22, MAI-2010-24, MAI-2011-03, MAI-2011-09, MAI-2011-13 (+8)"},{"n":4,"cat":"Aislamiento de energías (LOTO)","t":"Antes de trabajar en circuitos eléctricos: desenergizar, bloquear, etiquetar y probar con instrumento; un interruptor en OFF puede seguir energizado aguas arriba.","casos":"MAI-2010-16, MAI-2011-09, MAI-2013-18, MAI-2014-96"},{"n":5,"cat":"Correas transportadoras","t":"Prohibido posicionarse sobre, bajo o dentro de una correa que pueda ser energizada; los chutes se intervienen solo con la correa bloqueada.","casos":"MAI-2010-18, MAI-2010-22, MAI-2011-03, MAI-2011-07, MAI-2012-10, MAI-2013-06, MAI-2014-01, MAI-2014-12"},{"n":6,"cat":"Correas transportadoras","t":"Las alarmas audibles de partida deben funcionar y escucharse sobre el ruido de la planta en TODOS los puntos de trabajo; deben probarse periódicamente.","casos":"MAI-2010-18, MAI-2010-22, MAI-2011-03, MAI-2011-07, MAI-2012-10, MAI-2013-06, MAI-2014-01, MAI-2014-12"},{"n":7,"cat":"Correas transportadoras","t":"Guardas completas en poleas de cabeza, cola y polines de retorno; una guarda faltante se repone antes de operar.","casos":"MAI-2010-18, MAI-2010-22, MAI-2011-03, MAI-2011-07, MAI-2012-10, MAI-2013-06, MAI-2014-01, MAI-2014-12"},{"n":8,"cat":"Correas transportadoras","t":"Instalar paradas de emergencia (pull-cords) y barandas en todas las correas con acceso de personas.","casos":"MAI-2010-18, MAI-2010-22, MAI-2011-03, MAI-2011-07, MAI-2012-10, MAI-2013-06, MAI-2014-01, MAI-2014-12"},{"n":9,"cat":"Componentes levantados y cargas suspendidas","t":"Todo componente levantado (tolva, balde, brazos, contrapeso) se asegura con bloqueo mecánico positivo certificado para la carga ANTES de posicionar cualquier parte del cuerpo debajo; nunca madera ni apoyos hechizos.","casos":"MAI-2010-21, MAI-2010-24, MAI-2011-15, CAI-2011-05, MAI-2012-05, CAI-2013-11, MAI-2014-97"},{"n":10,"cat":"Componentes levantados y cargas suspendidas","t":"El soporte o la grúa toma la carga, con tensión verificada, ANTES de retirar las últimas fijaciones; seguir la secuencia del manual del fabricante es obligatorio en tareas no rutinarias.","casos":"MAI-2010-21, MAI-2010-24, MAI-2011-15, CAI-2011-05, MAI-2012-05, CAI-2013-11, MAI-2014-97"},{"n":11,"cat":"Componentes levantados y cargas suspendidas","t":"Cilindros de suspensión y acumuladores se despresurizan según manual antes de desconectar; nadie en la línea de colapso.","casos":"MAI-2010-25, CAI-2013-11, MAI-2014-95"},{"n":12,"cat":"Componentes levantados y cargas suspendidas","t":"Nadie bajo cargas suspendidas: zona de exclusión demarcada, aparejo certificado e inspeccionado, puntos de izaje de diseño, guiar con vientos y un solo señalero con comunicación confirmada.","casos":"MAI-2010-01, MAI-2010-21, MAI-2011-02, MAI-2011-15, CAI-2011-15, CAI-2012-05, MAI-2013-04, MAI-2014-90 (+1)"},{"n":13,"cat":"Equipo móvil: mantención","t":"Antes de revisar o reparar: motor apagado, llave fuera, transmisión bloqueada, freno aplicado, implementos al suelo y ruedas acuñadas, en terreno plano y firme.","casos":"MAI-2010-05, MAI-2010-20, MAI-2012-14, MAI-2013-23, CAI-2013-13, MAI-2014-08, MAI-2014-11, MAI-2014-24"},{"n":14,"cat":"Equipo móvil: mantención","t":"Piezas trabadas, deformadas o bajo tensión mecánica (liners, brocas, resortes) liberan energía violentamente al soltarse: retención mecánica y posición fuera de la línea de fuego.","casos":"CAI-2013-01, MAI-2014-25"},{"n":15,"cat":"Equipo móvil: mantención","t":"Nunca aplicar llama o calor a componentes sellados, presurizados o que contengan fluidos: el calor genera presión interna explosiva.","casos":"CAI-2010-37, CAI-2012-07, CAI-2013-01, MAI-2014-95, MAI-2014-25"},{"n":16,"cat":"Tránsito e interacción persona-equipo","t":"Comunicación positiva confirmada (radial o contacto visual reconocido) antes de aproximarse a cualquier equipo operando; tocar bocina y esperar antes de mover equipos.","casos":"MAI-2010-12, MAI-2010-17, MAI-2010-19, MAI-2011-01, CAI-2011-03, CAI-2012-05, MAI-2014-91"},{"n":17,"cat":"Tránsito e interacción persona-equipo","t":"Vehículos menores se estacionan en zonas designadas visibles desde la cabina (lado del operador), nunca en la trayectoria potencial de un equipo mayor.","casos":"MAI-2010-12, MAI-2010-17, MAI-2010-19, MAI-2011-01, CAI-2011-03, CAI-2012-05, MAI-2014-91"},{"n":18,"cat":"Tránsito e interacción persona-equipo","t":"Zonas peatonales exclusivas demarcadas, respetadas y libres de equipo móvil; instalar cámaras y sistemas anticolisión en camiones grandes.","casos":"MAI-2010-12, MAI-2010-17, MAI-2010-19, MAI-2011-01, CAI-2011-03, CAI-2012-05, MAI-2014-91"},{"n":19,"cat":"Tránsito e interacción persona-equipo","t":"El conductor permanece dentro de la cabina (o en zona segura designada) durante todo el carguío; el operador de la pala no carga si el conductor salió.","casos":"MAI-2010-01, MAI-2010-12, MAI-2010-17, MAI-2010-19, MAI-2010-21, MAI-2011-01, MAI-2011-02, MAI-2011-15 (+6)"},{"n":20,"cat":"Caminos, frenos y conducción","t":"Chequeo preoperacional completo del sistema de frenos cada turno, con las personas que el chequeo requiera; equipo con frenos dudosos se retira de servicio de inmediato.","casos":"CAI-2010-47, CAI-2010-48, MAI-2012-09, MAI-2013-13, MAI-2013-98"},{"n":21,"cat":"Caminos, frenos y conducción","t":"Cinturón de seguridad SIEMPRE que el equipo esté en movimiento: en este corpus, casi todos los volcamientos fatales fueron sin cinturón; su uso debe monitorearse activamente y sancionarse el incumplimiento.","casos":"CAI-2011-22, MAI-2013-09, MAI-2014-08, MAI-2014-11, CAI-2014-08"},{"n":22,"cat":"Caminos, frenos y conducción","t":"Velocidad y marcha adecuadas ANTES de iniciar bajadas; señalización en la cresta de las pendientes; nunca saltar de un equipo en movimiento.","casos":"CAI-2010-43, CAI-2010-44, CAI-2010-47, CAI-2010-48, CAI-2011-03, MAI-2012-09, CAI-2012-11, MAI-2013-09 (+5)"},{"n":23,"cat":"Caminos, frenos y conducción","t":"Toda carga sobre el vehículo va amarrada antes de moverse, especialmente en pendiente.","casos":"MAI-2013-13"},{"n":24,"cat":"Caminos, frenos y conducción","t":"Gestionar fatiga y medicamentos: supervisión rutinaria del estado de alerta; nadie opera equipo móvil somnoliento o bajo sustancias que lo afecten.","casos":"CAI-2010-44"},{"n":25,"cat":"Bermas, botaderos y bordes","t":"Berma mínima de media rueda del equipo mayor en caminos y botaderos; la berma es el último recurso, no una baranda: la velocidad debe permitir el control sin depender de ella.","casos":"MAI-2013-11, CAI-2013-17, MAI-2014-99, CAI-2014-08, CAI-2014-13"},{"n":26,"cat":"Bermas, botaderos y bordes","t":"Examinar el punto de descarga antes de cada ciclo: ante grietas, asentamiento o material blando, descarga corta y empuje con bulldozer; nunca descargar con extracción activa abajo.","casos":"MAI-2014-107, MAI-2014-99"},{"n":27,"cat":"Bermas, botaderos y bordes","t":"Trabajar equipo pesado cerca de crestas de highwall exige berma íntegra, límite seguro demarcado y, de noche, torres de iluminación.","casos":"CAI-2011-18, CAI-2011-19, CAI-2011-22, CAI-2011-23, MAI-2012-02, MAI-2013-01, MAI-2013-11, CAI-2013-17 (+5)"},{"n":28,"cat":"Control de terreno y highwalls","t":"Peligro observado en el highwall = trabajo detenido bajo él hasta sanear; el examen registrado obliga a corregir antes de exponer personas.","casos":"CAI-2011-18, CAI-2011-19, CAI-2011-22, CAI-2011-23, MAI-2012-02, MAI-2013-01, CAI-2013-17, CAI-2014-10 (+1)"},{"n":29,"cat":"Control de terreno y highwalls","t":"Examen documentado del frente cada turno y tras lluvias, tronaduras o ciclos hielo-deshielo, por persona competente.","casos":"CAI-2011-18, CAI-2011-19, CAI-2011-22, CAI-2011-23, MAI-2012-02, MAI-2013-01, CAI-2013-17, CAI-2014-10 (+1)"},{"n":30,"cat":"Control de terreno y highwalls","t":"Métodos de minado con ángulo de talud estable: prohibido minar paredes verticales de material no consolidado o socavar la base del frente.","casos":"CAI-2011-18, CAI-2011-19, CAI-2011-22, CAI-2011-23, MAI-2012-02, MAI-2013-01, CAI-2013-17, CAI-2014-10 (+1)"},{"n":31,"cat":"Control de terreno y highwalls","t":"Prohibido el ingreso a galerías de highwall miner u otras aberturas sin fortificación, sin excepciones operativas.","casos":"CAI-2014-12"},{"n":32,"cat":"Control de terreno y highwalls","t":"Tolvas, silos, trincheras y pilas: el material no consolidado colapsa sin aviso; ingreso solo con vaciado, bloqueo de alimentación/descarga, permiso y vigía con cabo de vida.","casos":"MAI-2013-12, MAI-2013-101"},{"n":33,"cat":"Tronadura","t":"Evacuación total del área definida en el plan antes del disparo; el tronador inicia siempre desde refugio y a la distancia del plan (en el corpus, 153 pies no bastaron contra un flyrock).","casos":"MAI-2010-23, CAI-2011-18, CAI-2011-19, MAI-2013-03, MAI-2013-100"},{"n":34,"cat":"Tronadura","t":"Tras iniciar el carguío de explosivos, solo trabajo de tronadura en el sitio; advertencia amplia y verificación de despeje antes de conectar.","casos":"MAI-2010-23, CAI-2011-18, CAI-2011-19, MAI-2013-03, MAI-2013-100"},{"n":35,"cat":"Tronadura","t":"Espera post-disparo obligatoria y examen de gases, terreno y tiros quedados por el responsable antes de autorizar el reingreso.","casos":"MAI-2010-23, CAI-2011-18, CAI-2011-19, MAI-2013-03, MAI-2013-100"},{"n":36,"cat":"Tronadura","t":"Evaluar la estabilidad del frente antes de transitar o cargar explosivos bajo él.","casos":"MAI-2010-23, CAI-2011-18, CAI-2011-19, CAI-2011-22, CAI-2011-23, MAI-2012-02, MAI-2013-01, MAI-2013-03 (+4)"},{"n":37,"cat":"Trabajo en altura y accesos","t":"100% amarrado donde exista riesgo de caída fuera de plataformas con baranda completa; el uso debe monitorearse, no solo exigirse.","casos":"MAI-2010-10, MAI-2010-25, MAI-2011-06, MAI-2011-10, MAI-2012-03, MAI-2012-10, MAI-2012-13, MAI-2014-98 (+3)"},{"n":38,"cat":"Trabajo en altura y accesos","t":"Prohibidas plataformas, peldaños y cubiertas improvisadas: aberturas con tapas de ingeniería aseguradas o barandas y señalización.","casos":"MAI-2011-10, MAI-2012-13"},{"n":39,"cat":"Trabajo en altura y accesos","t":"Tres puntos de apoyo, de frente a la escalera y sin objetos en las manos al subir o bajar de equipos; las caídas 'menores' desde escaleras mataron a dos personas de este corpus días después.","casos":"CAI-2012-20, MAI-2014-28, MAI-2014-104"},{"n":40,"cat":"Trabajo en altura y accesos","t":"Escaleras portátiles del largo correcto, bien posicionadas y amarradas para el trabajo a ejecutar.","casos":"CAI-2012-20, MAI-2014-28, MAI-2014-104"},{"n":41,"cat":"Trabajo cerca del agua","t":"Chaleco salvavidas obligatorio y supervisado para toda persona junto a agua con riesgo de caída, sin excepciones por brevedad de la tarea.","casos":"MAI-2010-15, MAI-2012-07, CAI-2012-19, MAI-2013-102, MAI-2013-23, MAI-2014-96, MAI-2014-100"},{"n":42,"cat":"Trabajo cerca del agua","t":"Verificar la estabilidad geotécnica de diques, terraplenes y orillas antes de operar equipo pesado sobre ellos; monitorear presiones de poros en depósitos según el plan aprobado y detener la construcción si se exceden.","casos":"MAI-2010-15, MAI-2012-07, CAI-2012-19, MAI-2013-102, MAI-2013-23, MAI-2014-96, MAI-2014-100"},{"n":43,"cat":"Trabajo cerca del agua","t":"Conductores eléctricos nunca tendidos por o sobre el agua en zonas de navegación o trabajo.","casos":"MAI-2010-15, MAI-2010-16, MAI-2011-09, MAI-2012-07, CAI-2012-19, MAI-2013-18, MAI-2013-102, MAI-2013-23 (+2)"},{"n":44,"cat":"Capacitación y competencia","t":"Capacitación específica de la tarea (task training) documentada ANTES de ejecutar cualquier tarea nueva: su ausencia es la causa raíz más repetida del corpus (20 de 30 casos con dato).","casos":"MAI-2014-24"},{"n":45,"cat":"Capacitación y competencia","t":"Mineros nuevos sin capacitación completa trabajan solo bajo observación directa de mineros experimentados.","casos":"MAI-2014-24"},{"n":46,"cat":"Capacitación y competencia","t":"Incluir en los planes de capacitación el reconocimiento de peligros del terreno con apoyo de profesional calificado.","casos":"CAI-2011-18, CAI-2011-19, CAI-2011-22, CAI-2011-23, MAI-2012-02, MAI-2013-01, CAI-2013-17, CAI-2014-10 (+1)"},{"n":47,"cat":"Capacitación y competencia","t":"Camioneros y visitas externas reciben inducción específica del sitio verificada antes de circular o ejecutar labores.","casos":"MAI-2010-12, MAI-2010-17, MAI-2010-19, MAI-2011-01, CAI-2011-03, CAI-2012-05, MAI-2014-91"},{"n":48,"cat":"Organización del trabajo y supervisión","t":"Prohibido el trabajo solitario en tareas críticas (bajo componentes levantados, en altura, eléctrico, junto al agua); establecer reporte periódico para trabajos aislados.","casos":"MAI-2014-11, MAI-2014-97"},{"n":49,"cat":"Organización del trabajo y supervisión","t":"Evaluación de riesgos documentada antes de toda tarea no rutinaria; ante cualquier cambio de condiciones, se detiene y se reevalúa.","casos":"MAI-2010-01"},{"n":50,"cat":"Organización del trabajo y supervisión","t":"Supervisión activa en terreno: monitorear prácticas reales, corregir desviaciones de inmediato y consultar manuales del fabricante en tareas no rutinarias.","casos":""},{"n":51,"cat":"Organización del trabajo y supervisión","t":"Contratistas con el mismo estándar que personal propio: mismo ART, mismo task training, misma supervisión y auditoría.","casos":"MAI-2014-24"},{"n":52,"cat":"Sustancias y atmósferas peligrosas","t":"Espacios interiores (estanques, neumáticos gigantes, recintos): medir gases, ventilar, permiso de entrada y vigía exterior antes de ingresar.","casos":"MAI-2011-11"},{"n":53,"cat":"Sustancias y atmósferas peligrosas","t":"Todo químico (adhesivos, solventes) se usa según su hoja de seguridad: ventilación forzada o protección respiratoria específica en interiores; capacitación previa sobre sus riesgos.","casos":"MAI-2011-11"},{"n":54,"cat":"Sustancias y atmósferas peligrosas","t":"Combustear equipos solo apagados y con procedimiento; control de fuentes de ignición.","casos":"CAI-2010-37"}];
@@ -2315,15 +2418,15 @@ Entrega 3 a 5 tips específicos para la tarea (no genéricos), en español de Ch
       +"\nMi nombre es:"
       +"\nEmpresa/faena:"
       +"\nEmail Gmail:";
-    var url="https://wa.me/56965945170?text="+encodeURIComponent(msg);
+    var url="mailto:contacto@invictum.cl?subject="+encodeURIComponent("Checklist FatalityCheck")+("&body=")+encodeURIComponent(msg);
     cont.innerHTML='<div class="piloto-caja">'
       +'<div class="piloto-txt"><b>Prueba piloto abierta</b>'
       +'<span>Si quieres usar FatalityCheck en tu faena y aportar al desarrollo, '
-      +'solicita tu acceso. Respondemos por WhatsApp.</span></div>'
-      +'<a class="piloto-btn" href="'+url+'" target="_blank" rel="noopener noreferrer">'
-      +'<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">'
-      +'<path d="M12 2A10 10 0 0 0 3.5 17.2L2 22l4.9-1.5A10 10 0 1 0 12 2zm0 2a8 8 0 1 1-4.2 14.8l-.3-.2-2.9.9.9-2.8-.2-.3A8 8 0 0 1 12 4z"/>'
-      +'</svg> Solicitar por WhatsApp</a></div>';
+      +'solicita tu acceso. Respondemos por email.</span></div>'
+      +'<a class="piloto-btn" href="mailto:contacto@invictum.cl?subject=Acceso%20FatalityCheck" target="_blank" rel="noopener noreferrer">'
+      +'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">'
+      +'<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 7l10 6 10-6"/>'
+      +'</svg> Solicitar por email</a></div>';
     cont.style.display="block";
   }catch(e){}
 })();

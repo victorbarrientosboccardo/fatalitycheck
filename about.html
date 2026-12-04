@@ -73,11 +73,6 @@
     font-size:13px; color:var(--tenue); line-height:1.7;
   }
   .firma b{color:var(--carbon); font-weight:600;}
-
-  footer{
-    background:var(--carbon); border-top:1px solid rgba(255,255,255,.08); padding:20px 24px;
-    text-align:center; font-size:12px; color:#8494a5;
-  }
 </style>
 </head>
 <body>
@@ -134,8 +129,115 @@
   </div>
 </div>
 
-<footer>
-  FatalityCheck · Ecosistema INVICTUM · Corpus MSHA 1995–2026
+<!-- Pie estándar Invictum · FatalityCheck · reemplaza el pie y la banda previa actuales -->
+<!-- Fuentes: Cormorant Garamond 600 y DM Sans 400/500/700 (Google Fonts). Los enlaces de navegación "#" deben apuntar a las secciones reales. -->
+<style>
+/* Pie estándar Invictum v1 · sin versión visible · sin WhatsApp */
+.iv-foot{--navy:#0d1b2a;--fg:#e9edf2;--mut:#9aa7b5;--line:#24384d;font-family:'DM Sans',system-ui,sans-serif;line-height:1.55}
+.iv-foot .cta{background:var(--s-bg);color:#14202e;padding:2.4rem 1.5rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem 2rem}
+.iv-foot .cta h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:clamp(1.5rem,3.2vw,2.1rem);line-height:1.1;margin:0;max-width:22ch}
+.iv-foot .cta p{margin:.4rem 0 0;font-size:.9rem;color:#46515c}
+.iv-foot .btn{background:var(--s-btn);color:var(--s-on);padding:.8rem 1.3rem;border-radius:3px;font-weight:700;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+.iv-foot footer.ft{background:var(--navy);color:var(--fg);border-top:3px solid var(--s-acc);font-size:.84rem}
+.iv-foot .ft-in{padding:2.2rem 1.5rem 1.4rem;max-width:1200px;margin:0 auto}
+.iv-foot .ft-grid{display:grid;grid-template-columns:1.4fr 1fr 1.1fr 1.2fr;gap:2rem}
+.iv-foot .ft-grid>*{min-width:0}
+.iv-foot .logo{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.5rem;font-weight:600;display:flex;align-items:center;gap:.55rem;margin:0 0 .6rem}
+.iv-foot .logo svg{width:1.5rem;height:1.5rem;flex:none}
+.iv-foot .tag{color:var(--mut);max-width:30ch;margin:0}
+.iv-foot h3{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin:0 0 .8rem;font-weight:700}
+.iv-foot ul{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
+.iv-foot a{color:var(--fg);text-decoration:none}
+.iv-foot a:hover,.iv-foot a:focus-visible{text-decoration:underline;text-decoration-color:var(--s-acc);text-underline-offset:4px}
+.iv-foot .here{color:var(--mut)}.iv-foot .here b{font-weight:500;color:var(--fg)}
+.iv-foot .here small{display:inline-block;margin-left:.4rem;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--s-acc);border:1px solid var(--s-acc);padding:0 .3rem;border-radius:2px}
+.iv-foot .disc{border-top:1px solid var(--line);margin:1.8rem 0 0;padding-top:1rem;color:var(--mut);font-size:.76rem;max-width:90ch}
+.iv-foot .legal{border-top:1px solid var(--line);margin-top:1rem;padding-top:1rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem 1.5rem;font-size:.76rem;color:var(--mut)}
+.iv-foot .legal nav{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem}.iv-foot .legal a{color:var(--mut)}
+@media(max-width:860px){.iv-foot .ft-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.iv-foot .ft-grid{grid-template-columns:1fr}.iv-foot .cta{padding:1.8rem 1rem}.iv-foot .ft-in{padding-inline:1rem}}
+</style>
+<div class="iv-foot" style="--s-bg:#e8eef4;--s-acc:#6f9bff;--s-btn:#1a4292;--s-on:#ffffff">
+<div class="cta">
+<div>
+<h2>Pruebe FatalityCheck en su faena</h2>
+<p>Prueba piloto abierta.</p>
+</div>
+<a class="btn" href="mailto:contacto@invictum.cl?subject=Consulta%20desde%20fatalitycheck.com">Solicitar acceso</a>
+</div>
+<footer class="ft">
+<div class="ft-in">
+<div class="ft-grid">
+<div>
+<p class="logo">
+<svg viewBox="0 0 24 24" aria-hidden="true">
+<path d="M4 4 20 20M20 4 4 20" stroke="#6f9bff" stroke-width="4" stroke-linecap="round"/>
+</svg>FatalityCheck</p>
+<p class="tag">Tips preventivos a partir de accidentes fatales reales.</p>
+</div>
+<div>
+<h3>Este sitio</h3>
+<ul>
+<li>
+<a href="#">Obtener tips</a>
+</li>
+<li>
+<a href="#">Mis checklists</a>
+</li>
+<li>
+<a href="#">Fuente de datos</a>
+</li>
+</ul>
+</div>
+<div>
+<h3>Ecosistema Invictum</h3>
+<ul>
+<li>
+<a href="https://www.invictum.cl" target="_blank" rel="noopener">Invictum SPA</a>
+</li>
+<li>
+<a href="https://www.invictumtraining.com" target="_blank" rel="noopener">Invictum Training</a>
+</li>
+<li>
+<a href="https://mantework.com" target="_blank" rel="noopener">ManteWork</a>
+</li>
+<li>
+<a href="https://binocular3d.com" target="_blank" rel="noopener">Binocular3D</a>
+</li>
+<li class="here">
+<b>FatalityCheck</b>
+<small>Estás aquí</small>
+</li>
+<li>
+<a href="https://www.ptscheck.com" target="_blank" rel="noopener">PTSCheck</a>
+</li>
+</ul>
+</div>
+<div>
+<h3>Contacto</h3>
+<ul>
+<li>
+<a href="mailto:contacto@invictum.cl">contacto@invictum.cl</a>
+</li>
+<li>
+<a href="tel:+56965945170">+56 9 6594 5170</a>
+</li>
+<li class="here">Copiapó, Chile</li>
+</ul>
+</div>
+</div>
+<p class="disc">Herramienta de apoyo preventivo. No reemplaza el procedimiento de trabajo seguro, el ART ni el reglamento interno de su faena. Fuente: informes de investigación de accidentes fatales en minería, MSHA (EE.UU.).</p>
+<div class="legal">
+<span>© 2026 Invictum SPA. Todos los derechos reservados.</span>
+<nav>
+<a href="https://www.invictum.cl/privacidad.html">Privacidad y cookies</a>
+<a href="https://www.invictum.cl/terminos.html">Términos de uso</a>
+<a href="#" onclick="var b=document.getElementById('cookieBanner');if(b){b.classList.add('show')}return false;">Configurar cookies</a>
+</nav>
+</div>
+</div>
 </footer>
+</div>
+
 </body>
 </html>
